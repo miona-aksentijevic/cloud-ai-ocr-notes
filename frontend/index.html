@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="sr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>AI OCR Notes</title>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app-container">
+      <section class="hero">
+        <p class="eyebrow">AI as a Service projekat</p>
+        <h1>AI aplikacija za digitalizaciju beleški</h1>
+        <p class="description">
+          Uploadujte sliku pisanog ili štampanog teksta, a aplikacija će pomoću
+          Azure AI Document Intelligence servisa pokušati da izdvoji tekst u
+          digitalnom obliku.
+        </p>
+      </section>
+
+      <section class="upload-card">
+        <h2>Upload slike</h2>
+
+        <form id="ocrForm">
+          <label for="noteImage" class="file-label">
+            Izaberite JPG, JPEG ili PNG sliku
+          </label>
+
+          <input
+            type="file"
+            id="noteImage"
+            name="noteImage"
+            accept=".jpg,.jpeg,.png,image/jpeg,image/png"
+            required
+          />
+
+          <button type="submit" id="submitButton">Pokreni OCR obradu</button>
+        </form>
+
+        <p id="fileInfo" class="file-info">Nije izabran nijedan fajl.</p>
+
+        <p id="statusMessage" class="status-message">
+          Status obrade će biti prikazan ovde.
+        </p>
+      </section>
+
+      <section class="result-card">
+        <div class="result-header">
+          <h2>Digitalizovani tekst</h2>
+
+          <div class="actions">
+            <button type="button" id="copyButton" disabled>
+              Kopiraj tekst
+            </button>
+
+            <button type="button" id="downloadButton" disabled>
+              Preuzmi .txt
+            </button>
+          </div>
+        </div>
+
+        <textarea
+          id="ocrResult"
+          placeholder="Prepoznati tekst će biti prikazan ovde..."
+          readonly
+        ></textarea>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
